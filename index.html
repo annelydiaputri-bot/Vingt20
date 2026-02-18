@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 2nd Anniversary</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f5f6;
+  --pink:#f7d6e0;
+  --ink:#2a2a2a;
+  --soft:#e8dfe3;
+  --card:#ffffff;
+}
+*{box-sizing:border-box;}
+body{margin:0; min-height:100vh; background:linear-gradient(180deg,var(--pink),var(--bg)); color:var(--ink); font-family:Inter,sans-serif; display:flex; align-items:center; justify-content:center; padding:12px;}
+.wrap{width:100%; max-width:420px;}
+.center{text-align:center;}
+h1{font-family:'Playfair Display', serif; color:#c77fa6; margin:10px 0 4px;}
+.date{opacity:.7; margin-bottom:18px;}
+.hero{background:radial-gradient(120% 80% at 50% -20%, var(--pink) 0%, #fff 45%, var(--bg) 100%); border-radius:24px; padding:28px 18px 22px; box-shadow:0 20px 40px rgba(0,0,0,.08);}
+.icon-btn{width:68px;height:68px;border-radius:50%;border:1px solid var(--soft);display:grid;place-items:center;margin:14px auto 6px;cursor:pointer;background:linear-gradient(180deg,#fff,var(--pink));}
+.heart{font-size:28px;}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px;}
+.tile{background:var(--card);border:1px solid var(--soft);border-radius:18px;padding:16px 12px;cursor:pointer;box-shadow:0 10px 18px rgba(0,0,0,.06);transition:transform .15s;}
+.tile:active{transform:scale(.97);}
+.tile h3{font-family:'Playfair Display',serif;font-size:16px;margin:6px 0 2px;}
+.tile p{font-size:12px;opacity:.7;}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;padding:12px;z-index:99;}
+.modal{background:var(--card);width:100%;max-width:420px;border-radius:22px;padding:18px 16px 16px;max-height:90vh;overflow:auto;position:relative;}
+.modal header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.close{border:none;background:transparent;font-size:28px;cursor:pointer;}
+.content{line-height:1.7;font-size:14px;}
+.gallery{display:flex;overflow-x:auto;gap:8px;padding:8px 0;}
+.gallery img{height:110px;border-radius:10px;cursor:pointer;flex-shrink:0;transition:transform .2s;}
+.gallery img:hover{transform:scale(1.05);}
+.zoom-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:100;}
+.zoom-overlay img{max-width:95%;max-height:95%;border-radius:12px;}
+.music{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;}
+.play{border-radius:999px;padding:8px 14px;border:1px solid var(--soft);background:#fff;cursor:pointer;}
+footer{opacity:.6;font-size:12px;margin-top:10px;text-align:center;}
+/* Puzzle styles */
+#puzzle{display:grid;grid-template-columns:repeat(5,80px);grid-template-rows:repeat(4,80px);gap:5px;justify-content:center;margin-top:20px;}
+.puzzle-piece{width:80px;height:80px;background-color:#ffb6c1;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;border-radius:5px;user-select:none;}
+.puzzle-piece img{width:100%;height:100%;object-fit:cover;border-radius:5px;}
+/* Truth or Dare buttons */
+/* Truth or Dare buttons - BIG & POP */
+.truth-dare{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+  margin-top:20px;
+}
+
+.truth-dare button{
+  height:120px;
+  border:none;
+  border-radius:16px;
+  background:linear-gradient(180deg,#ffffff,#f7d6e0);
+  cursor:pointer;
+  font-size:42px;
+  font-weight:700;
+  box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+/* efek pop */
+.truth-dare button:active{
+  animation: pop 0.18s ease-out;
+}
+
+#tdResult{
+  margin-top:16px;
+  font-size:15px;
+  text-align:center;
+  opacity:.85;
+}
+
+/* animasi pop */
+@keyframes pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(0.88); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero center">
+    <h1>Happy 2nd Anniversary Abang</h1>
+    <div class="date">20 February 2026</div>
+    <div class="icon-btn" id="enter"><span class="heart">❤</span></div>
+
+    <!-- Player MP3 -->
+    <div class="music">
+      <button class="play" id="playBtn">▶ Play Music</button>
+      <small>LANY — Last Forever</small>
+    </div>
+    <audio id="bgm" src="lany-last-forever.mp3" loop></audio>
+  </div>
+
+  <div class="grid" id="menu" style="display:none;">
+    <div class="tile" data-open="love"><h3>Love You</h3><p>Ucapan dari adek</p></div>
+    <div class="tile" data-open="thank"><h3>Thank You</h3><p>Hal yang adek suka & syukuri</p></div>
+    <div class="tile" data-open="memory"><h3>Memory</h3><p>Momen seru kita di tahun ke-2</p></div>
+    <div class="tile" data-open="wishes"><h3>Wishes</h3><p>Harapan Adek untuk kita</p></div>
+    <div class="tile" data-open="lovePuzzle"><h3>Love Puzzle</h3><p>Ayo main puzzle!</p></div>
+    <div class="tile" data-open="truthDare"><h3>Truth or Dare</h3><p>Ayo pilih!</p></div>
+  </div>
+
+  <footer>Made with love ❤</footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <header><h2 id="modalTitle"></h2><button class="close" id="close">×</button></header>
+    <div class="content" id="modalContent"></div>
+  </div>
+</div>
+
+<div class="zoom-overlay" id="zoomOverlay"><img id="zoomImg" src=""></div>
+<audio id="clickSound" src="click.mp3"></audio>
+
+<script>
+const enter = document.getElementById('enter');
+const menu = document.getElementById('menu');
+const overlay = document.getElementById('overlay');
+const modalTitle = document.getElementById('modalTitle');
+const modalContent = document.getElementById('modalContent');
+const closeBtn = document.getElementById('close');
+const zoomOverlay = document.getElementById('zoomOverlay');
+const zoomImg = document.getElementById('zoomImg');
+const playBtn = document.getElementById('playBtn');
+const bgm = document.getElementById('bgm');
+const clickSound = document.getElementById('clickSound');
+
+enter.onclick = ()=> menu.style.display='grid';
+closeBtn.onclick = ()=> overlay.style.display='none';
+overlay.onclick = e=>{if(e.target===overlay) overlay.style.display='none';};
+
+playBtn.onclick = ()=>{
+  clickSound.play();
+  if(bgm.paused){
+    bgm.play();
+    playBtn.textContent='⏸ Pause Music';
+  } else {
+    bgm.pause();
+    playBtn.textContent='▶ Play Music';
+  }
+};
+
+document.querySelectorAll('.tile').forEach(t=>{t.onclick=()=>{
+  clickSound.play();
+  openModal(t.dataset.open);
+}});
+
+// ==== Truth or Dare Data ====
+const truths = [
+  "Apa hal paling manis yang pernah adek lakukin untuk abang?",
+  "Apa momen kita berdua yang paling abang ingat dan ga akan bisa dilupain?",
+  "Apa harapan terbesar abang untuk hubungan kita?",
+  "Dimana tempat yang paling bikin abang ingat kita?",
+  "Apa rahasia kecil yang belum pernah adek tahu?"
+];
+
+const dares = [
+  "Kirim 3 foto ekspresi konyol abang sekarang",
+  "Nyanyiin adek full 1 lagu romantis",
+  "Tulis harapan abang buat hubungan kita",
+  "Bikin video dengan kalimat yang manja",
+  "Impersonate gaya yang paling sering adek lakuin"
+];
+
+function openTruthDare(){
+  modalContent.innerHTML=`
+    <div class="truth-dare">
+      <button id="truthBtn">T</button>
+      <button id="dareBtn">D</button>
+    </div>
+    <div id="tdResult"></div>
+  `;
+
+  document.getElementById('truthBtn').onclick = ()=>{
+    playClick();
+    const t = truths[Math.floor(Math.random()*truths.length)];
+    document.getElementById('tdResult').textContent = t;
+  };
+
+  document.getElementById('dareBtn').onclick = ()=>{
+    playClick();
+    const d = dares[Math.floor(Math.random()*dares.length)];
+    document.getElementById('tdResult').textContent = d;
+  };
+}
+
+function openModal(key){
+  overlay.style.display='flex';
+  
+  if(key==='lovePuzzle'){
+    modalTitle.textContent='Love Puzzle';
+    modalContent.innerHTML=`<div id="puzzle"></div><p id="puzzleMessage"></p>`;
+    createPuzzle();
+  } else if(key==='truthDare'){
+    modalTitle.textContent='Truth or Dare';
+    openTruthDare();
+  } else if(key==='love'){
+    modalTitle.textContent='Happy Anniversary Abang Sayangku';
+    modalContent.innerHTML=`<p>Terima kasih yaa sayang, udah ngelewatin semuanya bareng adek selama 2 tahun ini. Dari hari-hari yang ringan sampai yang berat. Dari tawa yang lepas sampai momen diam yang panjang. Bareng Abang, Adek belajar tentang sabar, tentang mengerti, dan tentang cara mencintai dengan tenang. Abang itu bukan cuma pasangan buat Adek, tapi juga tempat ternyaman buat Adek pulang. Tempat Adek bisa jadi diri sendiri, yang manja, cerewet, dan kadang kekanak-kanakan.<br>Terima kasih karena selalu ada, walaupun Adek nggak selalu mudah dimengerti. Adek nggak tahu gimana masa depan akan berjalan, dan rintangan apa yang mungkin akan kita temui. Tapi satu hal yang Adek tahu, Adek sangat bersyukur dipertemukan dengan Abang.Karena sama Abang, Adek merasa cukup, merasa tenang, dan merasa dicintai dengan cara yang tulus.<br>Adek sayang Abang, lebih dari yang bisa Adek jelasin dengan kata kata.<br><br>Love,<br>Adek sayangnya Abang🖤</p>`;
+  } else if(key==='thank'){
+    modalTitle.textContent='Aku Menyukai Perjalanan Hidupku yang Ada Kamu di Dalamnya';
+    modalContent.innerHTML=`<p>
+1. Adek suka cara abang memperlakukan adek dengan lembut<br>
+2. Adek bersyukur abang selalu menghargai perasaan adek<br>
+3. Adek suka cara abang menenangkan adek tanpa menyalahkan<br>
+4. Adek bersyukur abang tetap sabar saat adek sedang sulit dimengerti<br>
+5. Adek suka cara abang tetap tenang walaupun lagi kesal<br>
+6. Adek bersyukur abang ngasih ruang tanpa menjauh<br>
+7. Adek suka cara abang percaya sama adek<br>
+8. Adek suka cara abang melindungi adek tanpa mengatur<br>
+9. Adek bersyukur abang nggak pernah curiga tanpa alasan<br>
+10. Adek suka cara abang jujur meski tidak selalu mudah<br>
+11. Adek suka cara abang tahu kapan adek butuh dipeluk<br>
+12. Adek bersyukur abang mau mengerti sebelum membela diri<br>
+13. Adek suka cara abang bertanggung jawab atas kesalahan<br>
+14. Adek suka cara abang bertanya, bukan menuduh<br>
+15. Adek suka cara abang menyelesaikan masalah, bukan menghindari<br>
+16. Adek suka cara abang bikin adek merasa nyaman untuk bahas apapun<br>
+17. Adek bersyukur abang nggak menghakimi perasaan adek<br>
+18. Adek bersyukur abang memilih bertahan dan memperbaiki<br>
+19. Adek suka cara abang menghargai usaha adek, sekecil apapun itu<br>
+20. Adek sangat suka cara abang menjaga batasan dengan orang lain<br>
+21. Adek bersyukur abang setia dalam sikap dan tindakan<br>
+22. Adek suka cara abang menguatkan adek saat adek ragu<br>
+23. Adek suka cara abang bangga sama adek<br>
+24. Adek suka cara abang konsisten memperlakukan adek dengan baik<br>
+25. Adek suka cara abang menepati janji<br>
+26. Adek bersyukur abang sangat bisa diandalkan<br>
+27. Adek suka cara abang hadir saat adek butuh<br>
+28. Adek suka cara abang mengusahakan adek<br>
+29. Adek suka cara abang menghormati pendapat adek<br>
+30. Adek suka cara abang membela adek dengan cara yang dewasa<br>
+31. Adek suka cara abang menjaga perasaan adek di hadapan orang lain<br>
+32. Adek bersyukur adek merasa aman untuk cinta sama abang<br>
+33. Adek suka cara abang memberi kabar<br>
+34. Adek suka cara abang jujur tentang perasaan abang<br>
+35. Adek suka cara abang melibatkan adek dalam keputusan abang<br>
+36. Adek bersyukur abang ngajak adek untuk jadi bagian dari dunia abang<br>
+37. Adek bersyukur abang memperlakukan adek sebagai tujuan<br>
+38. Adek suka cara abang mengingat hal hal kecil tentang adek<br>
+39. Adek suka cara abang selalu ngecek keadaan adek sebelum tidur<br>
+40. Adek suka cara abang yang mastiin kabar adek kalau adek nggak baik-baik aja<br>
+41. Adek bersyukur abang selalu bikin adek merasa ditemenin walau jarak kita jauh<br>
+42. Adek bersyukur abang tahu caranya bikin adek tenang tanpa banyak kata<br>
+43. Adek bersyukur abang peduli perasaan adek, bukan cuma keadaan adek<br>
+44. Adek bersyukur abang nggak pernah bikin adek merasa sendirian<br>
+45. Adek suka karena abang bikin jarak nggak terasa jauh<br>
+46. Adek suka karena abang nggak pernah lelah dengerin keluhan adek<br>
+47. Adek suka cara abang nyanyiin adek<br>
+48. Adek suka abang selalu antar jemput adek<br>
+49. Adek suka cara abang ngendarain motor sambil ngecek adek lewat kaca spion<br>
+50. Adek suka cara abang nyesuain AC biar adek nyaman<br>
+51. Adek bersyukur abang selalu mastiin posisi tidur adek nyaman saat kita di perjalanan<br>
+52. Adek suka cara abang tetap fokus nyetir walaupun adek terlelap<br>
+53. Adek suka cara abang nyariin tempat makan buat kita<br>
+54. Adek bersyukur abang senang lihat adek makan dengan lahap<br>
+55. Adek suka cara abang beliin adek es krim pas adek ga baik baik aja<br>
+56. Adek suka cara abang diem-diem nyiapin kejutan kecil<br>
+57. Adek suka cara abang bikin hari-hari berat adek jadi lebih ringan<br>
+58. Adek bersyukur abang ngajak adek jalan ke tempat yang tenang dan indah<br>
+59. Adek suka cara abang muji adek tanpa berlebihan tapi tulus<br>
+60. Adek suka cara abang bilang adek cantik di hari-hari biasa<br>
+61. Adek bersyukur abang lihat adek sebagai cukup<br>
+62. Adek bersyukur abang nggak ninggalin adek waktu adek lagi sensitif<br>
+63. Adek suka cara abang ngasih bunga ke adek seolah bilang, “abang kepikiran adek.”<br>
+64. Adek bersyukur abang inget kalau adek suka hal-hal kecil yang romantis.<br>
+65. Adek suka cara abang selalu nyari jalan keluar pas adek lagi bingung<br>
+66. Adek bersyukur abang nggak ninggalin adek sendirian sama pikiran adek<br>
+67. Adek suka cara abang ngerekomendasiin makanan yang pas sama mood adek<br>
+68. Adek bersyukur abang selalu beliin adek makanan enak kalau kita lagi main<br>
+69. Adek suka cara abang mastiin adek kenyang sebelum mikirin diri abang sendiri<br>
+70. Adek suka cara abang nurutin tempat tempat yang mau adek kunjungi<br>
+71. Adek suka cara abang bilang, “Ayo kita coba sayang”<br>
+72. Adek suka cara abang ngelus kepala adek waktu adek ketiduran di mobil.<br>
+73. Adek bersyukur abang jagain adek tetap nyaman kalau kita lagi di perjalanan<br>
+74. Adek suka cara abang natap mata adek<br>
+75. Adek bersyukur abang memperlakukan adek seperti sesuatu yang harus dijaga<br>
+76. Adek suka saat kita lagi jalan dan abang tiba-tiba bilang, “adek mau makan apa sayang?”<br>
+77. Adek bersyukur abang nggak pernah pelit buat bahagiain adek<br>
+78. Adek suka karena abang ngajarin adek dengan sabar untuk hal hal yang adek ga tau<br>
+79. Adek suka saat abang ngajak adek ke tempat yang belum pernah adek datangi<br>
+80. Adek bersyukur abang bikin hidup adek jadi sangat berwarna<br>
+81. Adek suka cara abang bikin hal baru jadi terasa aman buat dicoba<br>
+82. Adek suka saat kita ngobrol lama sampai lupa waktu<br>
+83. Adek suka cara abang nyambung diajak diskusi apa pun<br>
+84. Adek bersyukur abang jawab semua pertanyaan adek dengan niat, bukan asal lewat<br>
+85. Adek bersyukur abang menjadikan “selamat tidur” bukan sekedar kata, tapi kehadiran<br>
+86. Adek bersyukur abang nggak cuma hadir hari ini, tapi juga memikirkan hari esok bareng adek<br>
+87. Adek suka cara abang berjuang diam-diam demi kita<br>
+88. Adek suka cara abang nggak maksa adek cerita, tapi tetap ada<br>
+89. Adek suka karena abang ngirim pap biar adek tahu keseharian abang<br>
+90. Adek suka karena abang nyempetin video call di sela kesibukan abang<br>
+91. Adek suka karena abang ngomong pelan-pelan waktu adek lagi overthinking<br>
+92. Adek suka karena abang mikir dulu sebelum ambil keputusan soal kita<br>
+93. Adek bersyukur karena abang ngorbanin waktu istirahat biar bisa tetap ada buat adek<br>
+94. Adek bersyukur abang mikirin jadwal abang biar bisa ketemu adek<br>
+95. Adek bersyukur abang selalu nyiapin sesuatu sebelum ketemu adek<br>
+96. Adek suka karena abang memperlakukan adek dengan penuh tanggung jawab<br>
+97. Adek suka karena wajah kita berdua yang abang lihat setiap kali abang buka layar hp<br>
+98. Adek suka karena abang pakai nama adek jadi password akun abang<br>
+99. Adek suka karena abang gunain nama adek sebagai ID di akun gamemu<br>
+</p>`;
+  } else if(key==='memory'){
+    modalTitle.textContent='Memory';
+    let html='';
+    for(let i=1;i<=34;i++){
+      html+=`<img src="foto${i}.jpeg" alt="Memory ${i}" onclick="zoomPhoto(this)">`;
+    }
+    modalContent.innerHTML=`<div class="gallery">${html}</div>`;
+  } else if(key==='wishes'){
+    modalTitle.textContent='Semoga yang Selalu Disemogakan';
+    modalContent.innerHTML=`<p>Semoga kita tetap saling jatuh cinta setiap hari, bahkan di hari-hari yang capek dan nggak manis buat kita. Semoga kita tetap ngobrol dari hal receh sampai hal paling serius, tanpa takut jadi diri sendiri. Semoga Abang selalu jadi tempat adek pulang, dan adek juga jadi tempat Abang bersandar. Semoga kita terus tumbuh bareng, bukan cuma bareng-bareng, tapi saling nguatkan. <br>Semoga kita tetap ketawa bareng, meskipun dunia lagi ribut sama kita. Semoga kita saling jaga hati, saling ngerti tanpa harus selalu dijelasin. Semoga cinta kita nggak cuma terasa, tapi juga kelihatan dari cara kita memperlakukan satu sama lain. Apa pun yang kita jalani ke depannya, semoga kita tetap saling menggenggam, seperti sekarang dan seperti yang selalu kita harapkan. <br>I love you more than you realize abang sayangku cintaku honey bunny sweetyku.</p>`;
+  }
+}
+
+// ==== Zoom photo ====
+function zoomPhoto(img){
+  zoomImg.src = img.src;
+  zoomOverlay.style.display='flex';
+}
+zoomOverlay.onclick = ()=> zoomOverlay.style.display='none';
+
+// ==== Puzzle Game ====
+function shuffle(array) {
+  for (let i = array.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+let pieces = [], selected = null;
+function createPuzzle(){
+  const puzzleDiv = document.getElementById('puzzle');
+  const message = document.getElementById('puzzleMessage');
+  puzzleDiv.innerHTML=''; pieces=[];
+  for(let i=1;i<=20;i++) pieces.push(i);
+  shuffle(pieces);
+  pieces.forEach(num=>{
+    const div = document.createElement('div');
+    div.className='puzzle-piece';
+    const img = document.createElement('img');
+    img.src=`heart${num}.jpg`;
+    img.alt=`Heart ${num}`;
+    div.appendChild(img);
+    div.onclick=()=>{
+      if(!selected){selected=div;div.style.border='2px solid #ff69b4';}
+      else{
+        [selected.firstChild.src,div.firstChild.src]=[div.firstChild.src,selected.firstChild.src];
+        selected.style.border='none';
+        selected=null;
+        checkPuzzle();
+      }
+    }
+    puzzleDiv.appendChild(div);
+  });
+  message.textContent='Ayo susun puzzle!';
+}
+
+function checkPuzzle(){
+  const imgs=document.querySelectorAll('#puzzle img');
+  for(let i=1;i<=20;i++){
+    if(!imgs[i-1].src.includes(`heart${i}.jpg`)) return;
+  }
+  document.getElementById('puzzleMessage').textContent='🎉 Yeaayyy selesai! Abang keren! 🎉';
+}
+// === Click sound (tanpa file) ===
+function playClick(){
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+  const bufferSize = ctx.sampleRate * 0.02;
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+  }
+
+  const noise = ctx.createBufferSource();
+  noise.buffer = buffer;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = "highpass";
+  filter.frequency.value = 1200;
+
+  const gain = ctx.createGain();
+  gain.gain.value = 0.15;
+
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+
+  noise.start();
+}
+</script>
+</body>
+</html>
